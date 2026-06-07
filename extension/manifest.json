@@ -1,0 +1,28 @@
+{
+  "manifest_version": 3,
+  "name": "CodeMentor AI",
+  "version": "1.0.0",
+  "description": "Learn to solve coding problems step-by-step with AI guidance — not just answers.",
+  "permissions": ["activeTab", "scripting", "storage"],
+  "host_permissions": ["https://leetcode.com/*"],
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://leetcode.com/problems/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}

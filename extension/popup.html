@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>CodeMentor AI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Syne:wght@600;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div id="app">
+
+    <!-- HEADER -->
+    <header class="header">
+      <div class="logo">
+        <span class="logo-icon">&lt;/&gt;</span>
+        <div>
+          <div class="logo-name">CodeMentor AI</div>
+          <div class="logo-sub">Learn, don't just copy.</div>
+        </div>
+      </div>
+      <div class="header-right">
+        <select id="langSelect" class="lang-select" title="Preferred language">
+          <option value="auto">Auto</option>
+          <option value="Python">Python</option>
+          <option value="JavaScript">JavaScript</option>
+          <option value="C++">C++</option>
+          <option value="Java">Java</option>
+          <option value="Go">Go</option>
+          <option value="Rust">Rust</option>
+          <option value="TypeScript">TypeScript</option>
+        </select>
+        <div id="statusBadge" class="status-badge status-idle">&#9679;&nbsp;Idle</div>
+      </div>
+    </header>
+
+    <!-- PROBLEM CARD -->
+    <div id="problemCard" class="problem-card hidden">
+      <div class="problem-meta">
+        <span id="problemDifficulty" class="difficulty-tag">-</span>
+        <span class="problem-url-label">LeetCode</span>
+        <span id="cachedBadge" class="cached-badge hidden">&#9889; cached</span>
+      </div>
+      <div id="problemTitle" class="problem-title">-</div>
+      <div id="complexityRow" class="complexity-row hidden">
+        <span class="complexity-pill" id="timePill">Time: —</span>
+        <span class="complexity-pill" id="spacePill">Space: —</span>
+        <span class="complexity-pill lang-pill" id="langPill">—</span>
+      </div>
+      <div id="tagsRow" class="tags-row hidden"></div>
+    </div>
+
+    <!-- NOT ON LEETCODE -->
+    <div id="notLeetCode" class="state-message hidden">
+      <div class="state-icon">&#128269;</div>
+      <div class="state-title">Not on LeetCode</div>
+      <div class="state-desc">Navigate to a LeetCode problem page, then click the extension icon.</div>
+    </div>
+
+    <!-- LOADING -->
+    <div id="loadingState" class="state-message hidden">
+      <div class="loader-wrap">
+        <div class="spinner"></div>
+        <div class="spinner-ring"></div>
+      </div>
+      <div class="state-title">Analyzing problem&hellip;</div>
+      <div id="loadingStage" class="state-desc">Claude is crafting your learning path.</div>
+    </div>
+
+    <!-- MAIN CONTROLS -->
+    <div id="mainControls" class="main-controls hidden">
+      <button id="fetchBtn" class="btn btn-primary">
+        &#9889;&nbsp;Get Hints for This Problem
+      </button>
+    </div>
+
+    <!-- HINTS SECTION -->
+    <div id="hintsSection" class="hints-section hidden">
+      <div class="hints-header">
+        <div class="hints-title">Hint Progression</div>
+        <div class="hints-header-right">
+          <div id="progressBar" class="progress-bar"><div id="progressFill" class="progress-fill" style="width:0%"></div></div>
+          <div id="stageCounter" class="stage-counter">0 / 5</div>
+        </div>
+      </div>
+
+      <div id="hintsList" class="hints-list"></div>
+
+      <div class="hint-controls">
+        <button id="nextHintBtn" class="btn btn-hint">Show Next Hint &#8594;</button>
+        <button id="resetBtn" class="btn btn-ghost">&#8635; New Problem</button>
+      </div>
+
+      <div id="completedMsg" class="completed-msg hidden">
+        &#10003;&nbsp;All hints revealed &mdash; now go build it!
+      </div>
+    </div>
+
+    <!-- ERROR -->
+    <div id="errorState" class="state-message hidden">
+      <div class="state-icon error-icon">&#9888;</div>
+      <div id="errorText" class="state-title error-title">Something went wrong.</div>
+      <div id="errorDetail" class="state-desc">Make sure your backend server is running on port 3000.</div>
+      <div class="error-actions">
+        <button id="retryBtn" class="btn btn-hint" style="width:auto;padding:8px 20px;">&#8635;&nbsp;Retry</button>
+        <button id="openHealthBtn" class="btn btn-ghost" style="width:auto;padding:8px 16px;" title="Check backend health">&#128187;&nbsp;Check Server</button>
+      </div>
+    </div>
+
+    <div class="footer">
+      <span>localhost:3000</span>
+      <span class="footer-dot">&middot;</span>
+      <span>Claude Sonnet 4</span>
+      <span class="footer-dot">&middot;</span>
+      <a id="healthLink" href="#" class="footer-link">health &#8599;</a>
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
