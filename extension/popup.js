@@ -1,6 +1,7 @@
 // CodeMentor AI v2 — Popup Script
 // Features: language select, complexity display, tags, copy button, progress bar, caching indicator
 
+const extensionMode = Boolean(globalThis.chrome?.tabs?.query);
 const BACKEND_URL = "http://localhost:3000";
 
 const STAGE_META = {
@@ -211,6 +212,10 @@ async function fetchHints() {
 
 // ── Detect LeetCode problem ──────────────────────────────────
 async function checkLeetCode() {
+  if (!extensionMode) {
+    showOnly("notLeetCode");
+    return;
+  }
   try {
     const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
     if (!tab?.url?.includes("leetcode.com/problems/")) {
@@ -284,6 +289,19 @@ $("demoBtn").addEventListener("click", () => {
     stage5: "Initialize an empty map. For each index i, compute target - nums[i]. If that key exists, return [map[key], i]. Otherwise store nums[i] → i and continue.",
   });
 });
+
+if (!extensionMode) {
+  document.body.classList.add("web-demo");
+  $("langSelect").hidden = true;
+  $("welcomeTitle").textContent = "Practice with progressive hints";
+  $("welcomeDescription").textContent = "Try a sample problem, reveal one hint at a time, and compare your approach.";
+  const footer = document.querySelector(".footer");
+  const source = document.createElement("a");
+  source.href = "https://github.com/ashayjain111/CodeMentor-AI";
+  source.className = "footer-link";
+  source.textContent = "Chrome extension and server setup";
+  footer.replaceChildren(source);
+}
 
 // ── Init ─────────────────────────────────────────────────────
 checkLeetCode();

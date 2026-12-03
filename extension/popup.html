@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>CodeMentor AI</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Syne:wght@600;800&display=swap" rel="stylesheet" />
@@ -16,7 +17,7 @@
         <span class="logo-icon">&lt;/&gt;</span>
         <div>
           <div class="logo-name">CodeMentor AI</div>
-          <div class="logo-sub">Learn, don't just copy.</div>
+          <div class="logo-sub">Practice one hint at a time.</div>
         </div>
       </div>
       <div class="header-right">
@@ -53,8 +54,8 @@
     <!-- NOT ON LEETCODE -->
     <div id="notLeetCode" class="state-message hidden">
       <div class="state-icon">&#128269;</div>
-      <div class="state-title">Not on LeetCode</div>
-      <div class="state-desc">Open a LeetCode problem to request tailored hints, or try the built-in practice problem.</div>
+      <div class="state-title" id="welcomeTitle">Not on LeetCode</div>
+      <div id="welcomeDescription" class="state-desc">Open a LeetCode problem to request tailored hints, or try the built-in practice problem.</div>
       <button id="demoBtn" class="btn btn-primary" type="button">Try Two Sum</button>
     </div>
 

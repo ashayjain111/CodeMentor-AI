@@ -236,3 +236,8 @@ button:focus-visible, select:focus-visible { outline: 2px solid currentColor; ou
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
 }
+
+.web-demo { width: min(100% - 2rem, 42rem); margin: 1.5rem auto; font-size: 14px; }
+.web-demo #app { border: 1px solid var(--border); border-radius: 1rem; overflow: hidden; }
+.web-demo .header { padding: 1.1rem; }
+.web-demo .logo-name { font-size: 1rem; }
