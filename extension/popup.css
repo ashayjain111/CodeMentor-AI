@@ -230,3 +230,9 @@ body {
 .footer-link:hover{color:var(--accent)}
 
 .hidden{display:none!important}
+
+#demoBtn { margin-top: 1rem; }
+button:focus-visible, select:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+}

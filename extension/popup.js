@@ -118,7 +118,7 @@ function renderHint(stageKey, text) {
   $("hintsList").appendChild(card);
 
   // Smooth scroll to new card
-  setTimeout(() => card.scrollIntoView({ behavior: "smooth", block: "nearest" }), 50);
+  setTimeout(() => card.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth", block: "nearest" }), 50);
 }
 
 // ── Show next hint ───────────────────────────────────────────
@@ -187,17 +187,7 @@ async function fetchHints() {
     const data = await res.json();
     if (!data.stage1) throw new Error("Invalid response from backend.");
 
-    state.hints = data;
-    state.currentStage = 0;
-    $("hintsList").innerHTML = "";
-    $("completedMsg").classList.add("hidden");
-    $("nextHintBtn").disabled = false;
-    updateProgress();
-    showMeta(data);
-
-    setStatus("● Ready", "status-ready");
-    showOnly("hintsSection");
-    showNextHint(); // Auto-reveal stage 1
+    startHints(data);
 
   } catch (err) {
     clearInterval(msgInterval);
@@ -265,6 +255,34 @@ $("openHealthBtn").addEventListener("click", () => {
 $("healthLink").addEventListener("click", (e) => {
   e.preventDefault();
   chrome.tabs.create({ url: "http://localhost:3000/health" });
+});
+
+function startHints(data) {
+  state.hints = data;
+  state.currentStage = 0;
+  $("hintsList").replaceChildren();
+  $("completedMsg").classList.add("hidden");
+  $("nextHintBtn").disabled = false;
+  updateProgress();
+  showMeta(data);
+  setStatus("● Ready", "status-ready");
+  showOnly("hintsSection");
+  showNextHint();
+}
+
+$("demoBtn").addEventListener("click", () => {
+  showProblemCard({ title: "Two Sum · Offline practice", difficulty: "Easy" });
+  startHints({
+    language: "Pseudocode",
+    timeComplexity: "O(n)",
+    spaceComplexity: "O(n)",
+    tags: ["Arrays", "Hash map"],
+    stage1: "Given an array and a target, return the indices of two distinct entries that add up to the target. Try [2, 7, 11, 15] with target 9.",
+    stage2: "Try each pair once. How often do you scan the same values?",
+    stage3: "For a value x, the partner must be target - x. Use a map to answer whether that partner appeared earlier.",
+    stage4: "Scan from left to right. Check the map for the partner, then record the current number and index.",
+    stage5: "Initialize an empty map. For each index i, compute target - nums[i]. If that key exists, return [map[key], i]. Otherwise store nums[i] → i and continue.",
+  });
 });
 
 // ── Init ─────────────────────────────────────────────────────
