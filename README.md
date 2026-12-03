@@ -1,5 +1,13 @@
 # CodeMentor AI 🧠
 
+A Chrome extension for learning algorithm problems through progressively revealed hints.
+
+**[Open the Vercel site](https://codementor-ai-ashy.vercel.app)**
+
+## Deployment and demo
+
+The hosted walkthrough covers all five Two Sum hint stages without an API key. Live LeetCode hints require the Chrome extension, its Node backend, and an Anthropic key.
+
 A Chrome extension that helps you **learn** to solve LeetCode problems — not just get the answer. It uses AI to deliver progressive, Socratic hints that guide your thinking step by step.
 
 ## Features
